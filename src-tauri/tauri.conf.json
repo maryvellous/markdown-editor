@@ -67,7 +67,7 @@
     },
     "resources": {
       "../LICENSE": "licenses/LICENSE.txt",
-      "../LICENSE-ASSETS.md": "licenses/LICENSE-ASSETS.md",
+      "../docs/asset-e-marchio.md": "licenses/LICENSE-ASSETS.md",
       "../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md",
       "../src/vendor/MERMAID-LICENSE.txt": "licenses/MERMAID-LICENSE.txt",
       "../src/vendor/DEPENDENCY-LICENSES.txt": "licenses/DEPENDENCY-LICENSES.txt"

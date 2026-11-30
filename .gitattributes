@@ -5,3 +5,7 @@
 *.jpg binary
 *.jpeg binary
 *.woff2 binary
+
+# Riferimenti visuali e runtime condiviso, non codice originale dell’app.
+diaspro-general-features/** linguist-documentation
+.diaspro-installer/** linguist-vendored

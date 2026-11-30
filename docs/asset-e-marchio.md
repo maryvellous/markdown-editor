@@ -1,6 +1,6 @@
 # Marchio e asset Diaspro
 
-La licenza [MIT](LICENSE) si applica al codice e alla documentazione, con le eccezioni specifiche descritte qui. Le dipendenze mantengono le proprie licenze.
+La licenza [MIT](../LICENSE) si applica al codice e alla documentazione, con le eccezioni specifiche descritte qui. Le dipendenze mantengono le proprie licenze.
 
 ## Materiale escluso dalla licenza MIT
 

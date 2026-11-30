@@ -31,7 +31,7 @@ const version = spawnSync(process.execPath, ['tools/check-desktop-version.mjs'],
 if (version.status !== 0) fail(version.stderr || String(version.error));
 
 const docs = [
-  'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'LICENSE-ASSETS.md',
+  'README.md', 'CONTRIBUTING.md', 'SECURITY.md',
   'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'mobile/README.md',
   ...(await walk('docs')).filter((path) => path.endsWith('.md')),
 ];

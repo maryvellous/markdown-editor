@@ -21,4 +21,4 @@ I testi LICENSE/COPYING/NOTICE presenti nei pacchetti npm di runtime installati 
 
 Playwright è uno strumento di test, non è incluso nel runtime dell'app. Il generatore Inno Setup Diaspro è mantenuto dal titolare; copia minima e provenienza sono descritte in [SOURCE.md](.diaspro-installer/SOURCE.md). Inno Setup è uno strumento di compilazione con [condizioni proprie](https://jrsoftware.org/isinfo.php).
 
-Questa pagina orienta fra i componenti diretti; non è un inventario completo delle dipendenze transitive. Per una redistribuzione, conservare le licenze e gli avvisi dei componenti effettivamente inclusi. Nome, icone e immagini Diaspro seguono [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
+Questa pagina orienta fra i componenti diretti; non è un inventario completo delle dipendenze transitive. Per una redistribuzione, conservare le licenze e gli avvisi dei componenti effettivamente inclusi. Nome, icone e immagini Diaspro seguono [LICENSE-ASSETS.md](docs/asset-e-marchio.md).

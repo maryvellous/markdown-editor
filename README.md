@@ -122,4 +122,4 @@ I lockfile non implicano eseguibili identici byte per byte. Su Android l'atomici
 
 Bug e proposte passano dalle [issue](https://github.com/maryvellous/markdown-editor/issues). Per preparare una modifica, leggi [CONTRIBUTING.md](CONTRIBUTING.md). Per vulnerabilità e trattamento dei documenti, leggi [SECURITY.md](SECURITY.md).
 
-Il **codice è distribuito con licenza MIT**. Nome, loghi, icone e immagini Diaspro seguono le [condizioni degli asset](LICENSE-ASSETS.md). Le dipendenze conservano le rispettive licenze: [componenti di terze parti](THIRD_PARTY_NOTICES.md).
+Il **codice è distribuito con licenza MIT**. Nome, loghi, icone e immagini Diaspro seguono le [condizioni degli asset](docs/asset-e-marchio.md). Le dipendenze conservano le rispettive licenze: [componenti di terze parti](THIRD_PARTY_NOTICES.md).

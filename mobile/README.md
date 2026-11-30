@@ -53,4 +53,4 @@ Prima della prima release con firma stabile, confrontare il certificato dell'APK
 
 ## Licenze e contributi
 
-Il codice è MIT; icone e marchio seguono le [condizioni degli asset](../LICENSE-ASSETS.md). Vedi [contributi](../CONTRIBUTING.md), [sicurezza](../SECURITY.md) e [verifiche dei candidati](../docs/verifica-2026-11-30.md).
+Il codice è MIT; icone e marchio seguono le [condizioni degli asset](../docs/asset-e-marchio.md). Vedi [contributi](../CONTRIBUTING.md), [sicurezza](../SECURITY.md) e [verifiche dei candidati](../docs/verifica-2026-11-30.md).

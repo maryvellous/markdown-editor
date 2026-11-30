@@ -54,4 +54,4 @@ I lockfile fanno parte della modifica. Usa la toolchain fissata, rigenerali con 
 
 Non inserire chiavi, password, token, file `.env`, installer o APK nei commit. I contributi esterni non richiedono segreti di firma. Le PR producono artefatti di test; firma permanente e pubblicazione seguono [release engineering](docs/release-engineering.md).
 
-Il codice proposto deve poter essere distribuito con [licenza MIT](LICENSE). Mantieni gli avvisi di terze parti. Marchio e artwork seguono [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
+Il codice proposto deve poter essere distribuito con [licenza MIT](LICENSE). Mantieni gli avvisi di terze parti. Marchio e artwork seguono [LICENSE-ASSETS.md](docs/asset-e-marchio.md).

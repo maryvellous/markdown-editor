@@ -94,7 +94,8 @@ jobs:
           Copy-Item "src-tauri\target\release\diaspro-markdown.exe" ".release-payload\Diaspro Markdown.exe"
           New-Item -ItemType Directory -Force ".release-payload/licenses" | Out-Null
           Copy-Item LICENSE ".release-payload/licenses/LICENSE.txt"
-          Copy-Item LICENSE-ASSETS.md,THIRD_PARTY_NOTICES.md ".release-payload/licenses/"
+          Copy-Item "docs/asset-e-marchio.md" ".release-payload/licenses/LICENSE-ASSETS.md"
+          Copy-Item THIRD_PARTY_NOTICES.md ".release-payload/licenses/"
           Copy-Item "src/vendor/MERMAID-LICENSE.txt" ".release-payload/licenses/"
           Copy-Item "src/vendor/DEPENDENCY-LICENSES.txt" ".release-payload/licenses/"
           Get-Item ".release-payload\Diaspro Markdown.exe" | Format-List Name,Length,FullName
