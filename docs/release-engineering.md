@@ -8,7 +8,7 @@ Il workflow Build Windows compila e verifica lo stesso installer Inno Setup per 
 
 La CI installa e rimuove il pacchetto su un runner temporaneo, verifica eseguibile, associazioni HKCU, OpenWith e ShellNew e controlla che un documento esterno rimanga intatto. Questo non prova la resa visiva del menu di Explorer o tutti gli aggiornamenti da installer storici.
 
-Il payload include licenza del codice, condizioni degli asset, avvisi di terze parti e licenza Mermaid. Il bundle NSIS locale generato da `npm run build` rimane distinto dall'installer Inno delle Actions. I binari Windows non hanno firma Authenticode.
+Il payload include licenza del codice, condizioni degli asset, avvisi di terze parti e licenza Mermaid. Il bundle NSIS locale generato da `npm run build` rimane distinto dall'installer Inno delle Actions. I binari Windows non hanno firma Authenticode. Entrambe le build caricano e scaricano nuovamente il proprio artefatto e ne confrontano gli hash prima di concludere; le Actions JavaScript sono fissate a revisioni che usano Node 24.
 
 ## Android
 
