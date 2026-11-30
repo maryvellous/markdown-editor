@@ -1,15 +1,21 @@
-# Desktop architecture
+# Architettura desktop
 
-The desktop uses native ES modules (no bundler or framework). `src/app.js` composes controllers, connects DOM events, owns the preview scheduler and shared document/UI metadata.
+Il frontend usa moduli ES nativi, senza bundler o framework. `src/app.js` compone i controller, collega gli eventi DOM e gestisce anteprima e metadati dell'interfaccia. Rust gestisce dialoghi, file e conversione Markdown in HTML sanitizzato.
 
-- `document-controller.mjs`: document commands, operation serialization, dirty confirmation, save snapshots and startup.
-- `document-format.mjs`: line ending normalization and serialization.
-- `editor-history.mjs`: editor snapshots, history coalescing, undo/redo and button state.
-- `recent-documents.mjs`: validated local storage and rendering of recent files.
-- `markdown-guide.mjs`: guide definitions and editor insertion.
-- `mermaid-renderer.mjs`: strict Mermaid initialization, diagram cache and version-aware rendering.
-- `mermaid-viewer.mjs`: full-screen diagram state, zoom, pan and events.
+| Modulo | Responsabilità |
+|---|---|
+| `document-controller.mjs` | Apertura, salvataggio, conferma di abbandono e serializzazione delle operazioni |
+| `document-format.mjs` | Normalizzazione dell'editor e conservazione dei terminatori di riga |
+| `editor-history.mjs` | Snapshot, raggruppamento della digitazione, annulla/ripristina e selezione |
+| `recent-documents.mjs` | Lettura validata di localStorage e lista dei percorsi recenti |
+| `markdown-guide.mjs` | Definizioni della guida e inserimenti nel testo |
+| `mermaid-renderer.mjs` | Renderer strict, cache limitata e scarto delle risposte obsolete |
+| `mermaid-viewer.mjs` | Stato del viewer, zoom, trascinamento e adattamento |
 
-Controllers receive DOM elements, services and callbacks from the entrypoint. The document controller retains shared document state for the UI; history and Mermaid state stay in their own closures. Rust commands, markup, CSS, storage keys and intended UX remain unchanged.
+I controller ricevono elementi DOM, servizi e callback dall'entrypoint. Lo stato del documento resta condiviso con l'interfaccia; cronologia e viewer mantengono il proprio stato nelle rispettive closure.
 
-Regression checks: `node --test tests/document-format.test.mjs tests/desktop-modules.test.mjs` and the Rust tests. Tests use isolated stubs for document commands, history and storage. Real WebView and installer behavior still require local validation.
+Il contenuto scritto è uno snapshot: completare un salvataggio non sostituisce modifiche successive. I file Windows vengono preparati in un temporaneo nella stessa directory prima della sostituzione; gli errori vengono restituiti all'interfaccia. CRLF e LF sono normalizzati nell'editor e ricostruiti al salvataggio.
+
+`pulldown-cmark` interpreta il Markdown e `ammonia` sanitizza l'HTML. Le checkbox sono disabilitate. Mermaid viene incluso localmente; non viene scaricato da una CDN durante l'uso. Il bundle e la licenza upstream vengono copiati durante l'installazione npm.
+
+Verifiche: `npm test`, `npm run test:browser` e `cargo test --locked --manifest-path src-tauri/Cargo.toml`. I test browser eseguono renderer e viewer reali in Chromium; non simulano i dialoghi nativi o provano l'integrazione con Explorer. Vedi [collaudo](release-validation.md).

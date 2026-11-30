@@ -3,6 +3,7 @@
 Le numerazioni desktop e Android sono indipendenti. Le sezioni in preparazione non rappresentano release già pubblicate.
 
 ## Windows 0.4.2 — in preparazione
+- Runtime Mermaid 12.4.0 con correzione dell’avviso KaTeX; licenza upstream conservata e test browser su renderer e viewer.
 - Correzione dello stato di salvataggio e preservazione dei terminatori CRLF/LF; file invariati senza conversioni involontarie.
 - Protezione delle modifiche durante operazioni asincrone, conferma di chiusura e salvataggi con sostituzione da file temporaneo.
 - Checkbox Markdown visibili e non interattive nell'anteprima sanitizzata.

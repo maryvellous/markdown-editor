@@ -6,14 +6,18 @@ on:
     branches: [main]
     tags: ['v*']
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build-windows:
     runs-on: windows-latest
+    timeout-minutes: 30
     outputs:
       version: ${{ steps.meta.outputs.version }}
     steps:
@@ -43,7 +47,7 @@ jobs:
           node-version-file: .node-version
 
       - name: Verify version consistency
-        run: node tools/check-desktop-version.mjs
+        run: npm run check
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable action
@@ -58,11 +62,8 @@ jobs:
       - name: Install frontend tooling
         run: npm ci
 
-      - name: Check frontend syntax
-        run: node --check src/app.js
-
       - name: Run desktop document regression tests
-        run: node --test tests/document-format.test.mjs tests/desktop-modules.test.mjs
+        run: npm test
 
       - name: Verify local Mermaid runtime
         shell: pwsh
@@ -91,6 +92,11 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force ".release-payload" | Out-Null
           Copy-Item "src-tauri\target\release\diaspro-markdown.exe" ".release-payload\Diaspro Markdown.exe"
+          New-Item -ItemType Directory -Force ".release-payload/licenses" | Out-Null
+          Copy-Item LICENSE ".release-payload/licenses/LICENSE.txt"
+          Copy-Item LICENSE-ASSETS.md,THIRD_PARTY_NOTICES.md ".release-payload/licenses/"
+          Copy-Item "src/vendor/MERMAID-LICENSE.txt" ".release-payload/licenses/"
+          Copy-Item "src/vendor/DEPENDENCY-LICENSES.txt" ".release-payload/licenses/"
           Get-Item ".release-payload\Diaspro Markdown.exe" | Format-List Name,Length,FullName
 
       - name: Install Inno Setup 7
@@ -101,7 +107,7 @@ jobs:
           $actualHash = (Get-FileHash -Algorithm SHA256 $installer).Hash.ToLowerInvariant()
           $expectedHash = "0362a383ed217d4c4239b5933866dd96d3eb2102737da92f80f6057a4b40df2f"
           if ($actualHash -ne $expectedHash) { throw "Inno Setup SHA256 mismatch: $actualHash" }
-          $process = Start-Process -FilePath $installer -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/SP-" -Wait -PassThru
+          $process = Start-Process -FilePath $installer -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/SP-" -WindowStyle Hidden -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Inno Setup installer exited with code $($process.ExitCode)" }
 
       - name: Build Diaspro installer

@@ -1,0 +1,41 @@
+name: Segnalazione bug
+description: Un comportamento riproducibile da correggere.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Usa documenti sintetici. Non allegare password, chiavi o contenuti personali. Le vulnerabilità seguono SECURITY.md."
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Piattaforma
+      options:
+        - Windows
+        - Android
+        - Entrambe
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versione e origine
+      description: "Versione dell'app, sistema operativo e release/artefatto/commit utilizzato."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Passaggi e risultato osservato
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Risultato atteso
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Esempio sintetico e contesto
+      description: "Se pertinente: terminatori LF/CRLF, provider SAF, screenshot o log senza dati personali."

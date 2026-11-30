@@ -1,0 +1,20 @@
+name: Proposta
+description: Un bisogno concreto nell'uso dell'editor.
+title: "[Proposta] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Quale problema vuoi risolvere?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Comportamento proposto e piattaforma
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative o compromessi

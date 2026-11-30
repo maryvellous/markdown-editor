@@ -11,7 +11,7 @@ Versione Android in Flutter/Dart di Diaspro Markdown, mantenuta nello stesso rep
 - riceve documenti tramite **Apri con** e **Condividi**;
 - cronologia degli ultimi 8 documenti con snapshot locale di sicurezza;
 - modalità **Scrivi** e **Leggi** su telefono;
-- modalità **Affianca** automatica disponibile su tablet / finestre larghe;
+- modalità **Affianca** disponibile su tablet / finestre larghe;
 - guida Markdown inseribile nel punto del cursore;
 - rendering Markdown Flutter con `flutter_markdown_plus`, diagrammi Mermaid e viewer a schermo intero con zoom, trascinamento e reset;
 - Annulla/Ripristina e contatori di parole e caratteri;
@@ -50,3 +50,7 @@ La GitHub Action **Build Android APK** esegue bootstrap, analisi, test, build AP
 Le build CI di PR/main sono artefatti di test, non aggiornamenti pubblici. Un tag esplicito `mobile-v<versione>` abilita la firma con una chiave stabile approvata e la pubblicazione solo se la verifica del certificato riesce. Senza configurazione della chiave, la release fallisce intenzionalmente.
 
 Prima della prima release con firma stabile, confrontare il certificato dell'APK già distribuito; un cambio di chiave può impedire aggiornamenti in-place. Vedere [configurazione firma](../docs/android-signing-setup.md), [release engineering](../docs/release-engineering.md) e [collaudo](../docs/release-validation.md). La prossima versione in preparazione è 1.1.2+5; non è ancora pubblicata.
+
+## Licenze e contributi
+
+Il codice è MIT; icone e marchio seguono le [condizioni degli asset](../LICENSE-ASSETS.md). Vedi [contributi](../CONTRIBUTING.md), [sicurezza](../SECURITY.md) e [verifiche dei candidati](../docs/verifica-2026-11-30.md).
