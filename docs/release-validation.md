@@ -1,6 +1,6 @@
 # Collaudo finale — Windows 0.4.2 / Android 1.1.2+5
 
-Stato: da eseguire su build candidate, nessuna release autorizzata. Registrare commit, link alla run, hash SHA-256, versione, dispositivo/OS e risultato (PASS / FAIL / NON ESEGUITO) per ogni caso. Non confondere CI verde con prova fisica. Usare file di test, mai documenti senza backup.
+Questa è la checklist riutilizzabile per un candidato. Le caselle sono un modello di registrazione: per le prove eseguite e l'accettazione del titolare, leggere il [registro del 30 novembre](verifica-2026-11-30.md). Ogni nuovo candidato va identificato tramite commit, run, hash SHA-256, versione e dispositivo/OS; ogni caso riceve un esito PASS, FAIL o NON ESEGUITO. Usare documenti di prova con copie verificate. La pubblicazione richiede un'approvazione distinta.
 
 ## 0. Prerequisiti
 - [ ] CI Windows e Android verdi sul commit candidato; scaricare gli artefatti della run esatta.

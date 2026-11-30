@@ -4,6 +4,9 @@ version = "0.4.2"
 description = "Editor Markdown desktop leggero in stile Diaspro"
 authors = ["Diaspro"]
 edition = "2024"
+license = "MIT"
+repository = "https://github.com/maryvellous/markdown-editor"
+publish = false
 
 [lib]
 name = "diaspro_markdown_lib"

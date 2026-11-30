@@ -1,12 +1,22 @@
-# Android architecture
+# Architettura Android
 
-The Flutter app uses native Dart files and Flutter state, without additional dependencies or state-management frameworks.
+L'app usa Flutter/Dart per interfaccia e stato, Kotlin per il bridge documenti. Non adotta un framework aggiuntivo di gestione dello stato.
 
-- `main.dart`: entrypoint, theme and composition of private UI parts.
-- `editor_home.dart`: lifecycle, document operations, recent-file persistence and screen orchestration; the existing SAF MethodChannel contract is unchanged.
-- `editor_models.dart`: editor mode and recent-document model.
-- `markdown_guide.dart`: guide definitions and pure editing/selection logic.
-- `preview_segments.dart`: pure Markdown/Mermaid segmentation.
-- `editor_workspace.dart`, `markdown_preview.dart`, `editor_chrome.dart`: private UI parts for panes, preview and full-screen viewer, toolbar, status and sheet components.
+| File | Responsabilità |
+|---|---|
+| `main.dart` | Entrypoint, tema e composizione della libreria |
+| `editor_home.dart` | Ciclo di vita, operazioni documenti, recenti e orchestrazione della schermata |
+| `editor_models.dart` | Modalità e modello del documento recente |
+| `markdown_guide.dart` | Voci della guida e logica pura di inserimento/selezione |
+| `preview_segments.dart` | Separazione del testo e dei blocchi Mermaid |
+| `editor_workspace.dart` | Superfici di scrittura e lettura |
+| `markdown_preview.dart` | Anteprima e viewer Mermaid a schermo intero |
+| `editor_chrome.dart` | Toolbar, stato e componenti dei pannelli |
 
-Private UI parts deliberately share the app library to preserve existing widget visibility and palette. Independent guide and parser modules have direct unit tests. Existing document and Mermaid widget tests remain in place. No UI, dependencies, native channel, preference format or release version changes are intended. CI runs analysis, all Flutter tests and APK build; real-device validation is separate.
+Le parti UI private condividono intenzionalmente la stessa libreria Dart: preservano visibilità dei widget e palette senza introdurre uno strato pubblico artificiale. Modelli, guida e segmentazione hanno test diretti.
+
+`mobile/android/MainActivity.kt` espone il MethodChannel `dev.diaspro.markdown/files`. Gestisce URI, dialoghi SAF e permessi persistenti, oltre ai documenti ricevuti tramite Apri con/Condividi. Lo scaffold Gradle viene generato in `.mobile-build`; gli override mantenuti nel repository vengono copiati dal bootstrap.
+
+Le operazioni sui documenti sono serializzate. La conferma dell'utente protegge l'abbandono delle modifiche; il salvataggio conferma lo snapshot effettivamente inviato senza cancellare testo digitato dopo. I Recenti includono una copia dell'ultima versione salvata. L'atomicità della scrittura dipende dal provider SAF.
+
+La CI esegue analisi, test Flutter e build APK. Il [registro di verifica](verifica-2026-11-30.md) distingue questi controlli dalle prove su telefono, aggiornamento e tablet.

@@ -1,27 +1,41 @@
-# Android signing setup (owner-controlled computer)
+# Firma Android e migrazione
 
-The published 1.1.1 APK was inspected in CI run 46057821039: Android Debug, SHA-256 certificate ba518176666a73cd2deed9a053ec22ba2913599fa5e7a9d50600a4abb0a3e747. The original workflow used an ephemeral GitHub-hosted Ubuntu runner and no persistent signing secret. No matching private key is known; do not assume it can be recovered from the public certificate.
+## Stato verificato il 30 novembre 2026
 
-## Recover or migrate
-Inspect any existing local backup/debug keystore before creating a replacement:
+La firma permanente è configurata nei quattro segreti `ANDROID_RELEASE_*` e nella variabile pubblica `ANDROID_RELEASE_CERT_SHA256`. La [build firmata su main](https://github.com/maryvellous/markdown-editor/actions/runs/46436397679) è passata senza pubblicare una release. Questa run usa ancora la versione di main, 1.1.1+4; il candidato 1.1.2+5 è stato firmato localmente dall'artefatto della PR #20 e verificato sul Redmi.
 
-```powershell
-./mobile/tool/setup-release-signing.ps1 -Keystore "$env:USERPROFILE/.android/debug.keystore" -Alias androiddebugkey
+Il certificato permanente ha SHA-256:
+
+```text
+981f9cb0d5f6cf759b7ce75e11d3d8266ff36699802e6bd9f2dccaee5209b803
 ```
 
-If none matches, create a dedicated PKCS12 keystore on the owner's private local drive (not inside a repository, shared folder or chat upload). The script prompts for a unique password and never prints it.
+Il backup cifrato locale è stato confrontato tramite hash e riaperto; il titolare ha confermato la conservazione separata della password su carta. La copia su supporto scollegato resta una verifica operativa da completare. Nessun file di chiave o password appartiene al repository.
+
+## Compatibilità con la vecchia versione
+
+L'APK pubblicato 1.1.1 usa il certificato Android Debug con SHA-256 `ba518176666a73cd2deed9a053ec22ba2913599fa5e7a9d50600a4abb0a3e747`, verificato nella run 46057821039. La chiave privata corrispondente non è nota. Il certificato pubblico non permette di recuperarla.
+
+Android non accetta normalmente un aggiornamento firmato con una chiave diversa. Prima di una reinstallazione, salvare i documenti esterni e tutte le copie presenti soltanto nei Recenti, verificarne il contenuto e tenere conto della perdita di cronologia e permessi SAF. La migrazione sul dispositivo di prova è documentata nel [registro](verifica-2026-11-30.md).
+
+Per le versioni future conservare la stessa chiave permanente: non crearne una nuova per ogni release.
+
+## Strumenti per il titolare
+
+Lo script locale `mobile/tool/setup-release-signing.ps1` permette di ispezionare un keystore esistente e, soltanto con opzioni esplicite, creare una nuova identità. Non eseguirlo con CreateNew su una firma già configurata.
 
 ```powershell
-./mobile/tool/setup-release-signing.ps1 -Keystore "$env:LOCALAPPDATA/Diaspro/Signing/markdown.p12" -CreateNew -AllowNewIdentity
+./mobile/tool/setup-release-signing.ps1 -Keystore "PERCORSO_PRIVATO/markdown.p12" -Alias diaspro-markdown
 ```
 
-Make an encrypted offline backup of the keystore and store the password in a password manager. Then configure GitHub directly with authenticated GitHub CLI and JDK keytool:
+Per una nuova installazione della configurazione GitHub, dopo aver verificato il backup:
 
 ```powershell
-./mobile/tool/setup-release-signing.ps1 -Keystore "$env:LOCALAPPDATA/Diaspro/Signing/markdown.p12" -AllowNewIdentity -ConfigureGitHub
+./mobile/tool/setup-release-signing.ps1 -Keystore "PERCORSO_PRIVATO/markdown.p12" -AllowNewIdentity -ConfigureGitHub
 ```
 
-For a recovered matching keystore use its path and alias without -AllowNewIdentity. The script refuses to overwrite any existing signing configuration; if an operation fails midway, reconcile it using GitHub settings without replacing a known-good key. It does not create tags or publish anything. No key or password should be uploaded to chat, committed or stored as an artifact.
+`AllowNewIdentity` riconosce il cambio di certificato e va usato soltanto dopo una decisione esplicita di migrazione. Lo script rifiuta la sovrascrittura di una configurazione completa o parziale: riconciliare lo stato esistente prima di riprovare. Password e chiave non devono passare in chat, log o artefatti.
 
-## Candidate and device validation
-Run the Build Android APK workflow manually from main with sign_candidate=true. Verify that the artifact fingerprint matches the configured fingerprint. Back up all local documents and any recent-only snapshots before removing an old differently signed app. SAF permissions and app-private history may be lost. Do not uninstall until the backup is verified. For a real version-increment test before public release, use a locally built test-only baseline with the same new certificate and a lower versionCode, then upgrade to 1.1.2+5. Never distribute the test baseline. For later releases, install over the previous permanently signed version without uninstall and verify data retention. See [release validation](release-validation.md). Actual production signing, owner backup and physical-device migration are outstanding until performed.
+## Verificare un candidato
+
+Avviare manualmente Build Android APK su main con `sign_candidate=true`, senza creare tag. Verificare package ID, versione, versionCode, checksum e certificato dell'artefatto. Per provare un vero incremento di versione, usare una baseline esclusivamente di test con lo stesso package e certificato e versionCode inferiore, poi aggiornare senza disinstallare. Non distribuire la baseline. Il [collaudo](release-validation.md) resta distinto dalla firma.

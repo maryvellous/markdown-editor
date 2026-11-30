@@ -1,98 +1,125 @@
+<img src="src/assets/app_icon.png" width="72" alt="Icona Diaspro Markdown">
+
 # Diaspro Markdown
 
-Editor Markdown locale per Windows e Android, pensato per essere rapido da aprire e semplice da usare come lettore ed editor quotidiano. I documenti rimangono normali file, indipendenti dall'applicazione.
+**Scrivere, leggere e conservare documenti Markdown. Su Windows e Android.**
 
-**Stato:** versioni pubblicate Windows 0.4.1 e Android 1.1.1; sorgenti in preparazione per Windows 0.4.2 e Android 1.1.2+5. Le build candidate non sono ancora release pubbliche.
+Un editor locale con anteprima, diagrammi Mermaid e una guida alla sintassi sempre a portata di mano. I documenti restano normali file `.md`: puoi aprirli con altri programmi e organizzarli nelle cartelle che preferisci. Le funzioni dell'editor non richiedono un account o un backend.
 
-## Documentazione
+[![Build Windows](https://github.com/maryvellous/markdown-editor/actions/workflows/build-windows.yml/badge.svg?branch=main)](https://github.com/maryvellous/markdown-editor/actions/workflows/build-windows.yml)
+[![Build Android](https://github.com/maryvellous/markdown-editor/actions/workflows/build-mobile-android.yml/badge.svg?branch=main)](https://github.com/maryvellous/markdown-editor/actions/workflows/build-mobile-android.yml)
 
-- [Scelte progettuali e UX](docs/product-design.md)
-- [Architettura desktop](docs/desktop-architecture.md) · [Architettura Android](docs/android-architecture.md)
-- [Versione Android](mobile/README.md) · [Changelog](CHANGELOG.md)
-- [Dipendenze e toolchain](docs/dependency-management.md)
-- [Release engineering](docs/release-engineering.md) · [Collaudo finale](docs/release-validation.md) · [Firma Android](docs/android-signing-setup.md)
+[Versioni pubblicate](https://github.com/maryvellous/markdown-editor/releases) · [Guida rapida](docs/guida-rapida.md) · [Contribuisci](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-Le funzionalità e la UI descritte qui sotto riguardano in particolare Windows.
+![Editor e anteprima affiancati nella versione Android su tablet](docs/screenshots/android-tablet.png)
 
-## Cosa fa
+*Android su tablet: sorgente a sinistra, documento e diagramma a destra. Schermata del candidato 1.1.2 con un documento di prova.*
 
-- apre file `.md` e `.markdown` dal pulsante **Apri** o direttamente da Esplora file;
-- modifica Markdown in un editor essenziale con conteggio parole e caratteri;
-- mostra l'anteprima Markdown in tempo reale, anche affiancata all'editor;
-- renderizza i fenced code block `mermaid` come diagrammi consultabili, con viewer desktop a zoom/pan;
-- crea nuovi documenti e usa **Salva** / **Salva con nome**;
-- mantiene un elenco degli **8 file aperti più di recente**, riapribili con un click;
-- include una **guida rapida Markdown laterale** con le sintassi comuni cliccabili per inserirle nell'editor;
-- separa **Recenti** e **Guida** in due pannelli indipendenti richiamabili dalla rail laterale;
-- supporta undo/redo con pulsanti dedicati e scorciatoie `Ctrl+Z`, `Ctrl+Y` / `Ctrl+Shift+Z`;
-- supporta `Ctrl+N`, `Ctrl+O`, `Ctrl+S` e `Ctrl+Shift+S`;
-- registra Diaspro Markdown come applicazione per i file Markdown;
-- aggiunge **Documento Markdown** al menu di Windows **Nuovo** tramite `ShellNew`;
-- usa la palette e il linguaggio visivo della cartella `diaspro-general-features`;
-- usa la stessa icona Diaspro finale della versione mobile, sia nell'interfaccia sia per eseguibile, collegamenti e installer.
+<details>
+<summary>La versione per telefono</summary>
 
-## UI
+<img src="docs/screenshots/android-telefono.png" width="280" alt="Anteprima su un Redmi: checklist, accenti, emoji e diagramma Mermaid">
 
-La UI è volutamente spartana. I tre modi di lavoro sono:
+*Candidato 1.1.2 su un dispositivo reale.*
 
-- **Scrivi**: solo editor;
-- **Affianca**: editor e anteprima;
-- **Leggi**: solo anteprima.
+</details>
 
-Sul bordo sinistro c’è una piccola rail con due strumenti distinti:
+## Cosa puoi fare
 
-- **Recenti**: apre un pannello dedicato che contiene solo la cronologia degli ultimi file;
-- **Guida**: apre un pannello separato con le sintassi Markdown cliccabili.
+- Scrivere il sorgente, leggere l'anteprima o affiancare le due viste su Windows e sugli schermi Android larghi.
+- Aprire e salvare file con i dialoghi del sistema; su Android, usare il selettore documenti e i provider compatibili con Storage Access Framework.
+- Consultare diagrammi Mermaid in un viewer con zoom, trascinamento e ripristino della vista.
+- Inserire sintassi dalla guida, annullare e ripristinare modifiche, riaprire gli ultimi otto documenti.
+- Vedere lo stato del salvataggio e ricevere una conferma prima di abbandonare modifiche non salvate.
 
-I due pannelli sono mutuamente esclusivi e possono essere richiusi ricliccando lo strumento attivo.
+| | Windows | Android |
+|---|---|---|
+| Interfaccia | Tauri 2, HTML/CSS e moduli JavaScript | Flutter, con bridge Kotlin per i documenti |
+| Modalità | Scrivi, Affianca, Leggi | Scrivi e Leggi; Affianca da 700 pixel logici |
+| File recenti | Percorsi salvati localmente | URI e copia dell'ultima versione salvata |
+| Integrazione | Apri con, collegamenti e menu Nuovo per `.md` | Apri con, Condividi e permessi SAF |
 
-Il rendering Markdown avviene nel backend Rust e l'HTML risultante viene sanitizzato prima di essere mostrato. I fenced code block marcati `mermaid` mantengono solo la classe di linguaggio necessaria e vengono poi renderizzati localmente dal frontend con Mermaid, senza CDN. In modalità **Scrivi**, quando l'anteprima non è visibile, il renderer non viene invocato a ogni battuta: questo riduce ulteriormente il lavoro su CPU meno recenti.
+L'anteprima desktop sanitizza l'HTML e carica Mermaid dal bundle locale, senza CDN. Windows usa il WebView di sistema. Queste sono scelte architetturali: non sono benchmark di memoria o prestazioni.
 
-## File recenti
+## Download e stato del progetto
 
-La cronologia contiene al massimo 8 percorsi ed è salvata localmente nel WebView tramite `localStorage`. Non viene usato alcun database.
+| Piattaforma | Ultima versione pubblicata | Sorgenti candidati |
+|---|---|---|
+| Windows | [0.4.1 — installer](https://github.com/maryvellous/markdown-editor/releases/tag/v0.4.1) | 0.4.2 |
+| Android | [1.1.1 — APK](https://github.com/maryvellous/markdown-editor/releases/tag/mobile-v1.1.1) | 1.1.2+5 |
 
-I percorsi recenti vengono conservati senza copiare il contenuto del documento. Se un percorso non è più accessibile, l'apertura restituisce un errore; la cronologia può essere pulita manualmente.
+I candidati non sono ancora release pubbliche. Gli artefatti delle Actions servono al collaudo; un merge non pubblica automaticamente nuovi binari. Le prove del consolidamento sono descritte nel [registro di verifica](docs/verifica-2026-11-30.md).
 
-## Integrazione Windows
+**Android:** la release pubblicata 1.1.1 usa una firma debug. Il passaggio alla firma permanente richiede un backup e può richiedere la reinstallazione: segui le [note di migrazione](docs/android-signing-setup.md). I candidati successivi firmati con la stessa chiave possono essere verificati come aggiornamenti diretti.
 
-L'installer Diaspro (Inno Setup) pubblicato dalla CI registra le associazioni `.md` e `.markdown` per l'utente corrente. Il generatore Inno include il supporto opzionale `ShellNew` per `.md`, creando un file vuoto dal menu **Nuovo → Documento Markdown** se non esiste già una definizione di un altro programma. Non modifica l'editor predefinito se già presente. La visibilità effettiva del menu su Windows e gli aggiornamenti da installer precedenti richiedono il collaudo finale.
+**Windows:** serve un sistema compatibile con Tauri e WebView2. L'installer è per l'utente corrente. I binari Windows non hanno firma Authenticode; i checksum verificano l'integrità del file.
 
-Windows può richiedere una scelta esplicita dell'utente per cambiare l'app predefinita se `.md` è già associato a un altro programma. In quel caso basta usare una volta **Apri con → Diaspro Markdown → Sempre**.
+## Avvio per sviluppatori
 
-## Leggerezza
+### Windows
 
-L'app usa Tauri 2, un frontend HTML/CSS/JavaScript senza framework e il WebView di sistema. Non incorpora una copia completa di Chromium come farebbe una tipica app Electron.
+Servono Node.js (versione CI in [`.node-version`](.node-version)), Rust (in [`rust-toolchain.toml`](rust-toolchain.toml)), gli strumenti C++ di Visual Studio e WebView2. Segui i [prerequisiti Tauri](https://v2.tauri.app/start/prerequisites/).
 
-L'obiettivo è funzionare bene anche su hardware non recente. Il requisito pratico più importante è il sistema operativo: su Windows serve un ambiente compatibile con WebView2. La potenza della macchina incide molto meno di quanto inciderebbe in un'app Electron.
-
-## Sviluppo
-
-Prerequisiti: Node.js (versione in `.node-version`), Rust (versione in `rust-toolchain.toml`) e i prerequisiti Windows richiesti da Tauri/WebView2. Usare i lockfile versionati; aggiornare le dipendenze soltanto con un intervento esplicito e verificato.
-
-```bash
+```powershell
 npm ci
-npm run icons
+npm run check
+npm test
 npm run dev
 ```
 
-## Build Windows
+Per il bundle NSIS locale con dipendenze bloccate:
+
+```powershell
+npm run build
+```
+
+L'installer delle Actions usa invece il generatore Inno Setup Diaspro: [build e rilascio](docs/release-engineering.md).
+
+### Android
+
+Servono Flutter 3.47.0, JDK 17, Android SDK e Bash (per esempio Git Bash o Linux). Il bootstrap genera lo scaffold in `.mobile-build` e vi applica gli override versionati:
 
 ```bash
-npm ci
-npm run build -- --locked
+bash mobile/tool/bootstrap-android.sh
+cd .mobile-build
+flutter pub get --enforce-lockfile
+flutter analyze --no-pub
+flutter test --no-pub
+flutter run
 ```
 
-Il comando locale genera il bundle NSIS in `src-tauri/target/release/bundle/nsis/`. Il workflow GitHub Actions **Build Windows** usa invece l'eseguibile Tauri e il generatore Inno Setup Diaspro, verifica installazione e rimozione in CI e carica installer e checksum SHA-256. Lo stesso workflow pubblica una release solo su tag esplicito `v<versione>`.
+Istruzioni e struttura: [sviluppo Android](mobile/README.md).
 
-Procedura e collaudi: [release engineering](docs/release-engineering.md).
+## Verifiche e scelte tecniche
 
-## Struttura
+I test coprono operazioni asincrone sui documenti, snapshot di salvataggio, CRLF/LF, cronologia, recenti, inserimenti dalla guida e viewer Mermaid. I test browser eseguono il renderer desktop effettivo, inclusi diagrammi validi, input invalido e contenuto ostile. Le Actions compilano installer e APK e verificano identità, versioni e checksum.
 
-```text
-src/                         frontend minimale
-src-tauri/                   backend e configurazione Tauri
-src-tauri/windows/hooks.nsh  integrazione “Nuovo → Documento Markdown”
-src/assets/app_icon.png        sorgente icona desktop + UI
-diaspro-general-features/    riferimenti visuali e componenti Diaspro
+```powershell
+npm run check
+npm test
+npx playwright install chromium
+npm run test:browser
+cargo test --locked --manifest-path src-tauri/Cargo.toml
 ```
+
+I lockfile non implicano eseguibili identici byte per byte. Su Android l'atomicità del salvataggio dipende dal provider SAF. Le copie nei Recenti aiutano a recuperare l'ultima versione conosciuta, ma non sostituiscono un backup dei documenti.
+
+## Orientarsi nel repository
+
+| Percorso | Contenuto |
+|---|---|
+| [`src`](src) | Interfaccia desktop e moduli JavaScript |
+| [`src-tauri`](src-tauri) | Backend Rust, sanitizzazione e configurazione Windows |
+| [`mobile`](mobile) | App Flutter, bridge Kotlin e test Android |
+| [`tests`](tests) | Test desktop e browser |
+| [`tools`](tools) | Controlli, vendoring e collaudo installer |
+| [`docs`](docs) | Architettura, UX, dipendenze e distribuzione |
+| [`examples`](examples) | Un documento Markdown da provare nell'app |
+
+[Scelte di prodotto e UX](docs/product-design.md) · [Architettura desktop](docs/desktop-architecture.md) · [Architettura Android](docs/android-architecture.md) · [Gestione dipendenze](docs/dependency-management.md)
+
+## Contributi, sicurezza e licenze
+
+Bug e proposte passano dalle [issue](https://github.com/maryvellous/markdown-editor/issues). Per preparare una modifica, leggi [CONTRIBUTING.md](CONTRIBUTING.md). Per vulnerabilità e trattamento dei documenti, leggi [SECURITY.md](SECURITY.md).
+
+Il **codice è distribuito con licenza MIT**. Nome, loghi, icone e immagini Diaspro seguono le [condizioni degli asset](docs/asset-e-marchio.md). Le dipendenze conservano le rispettive licenze: [componenti di terze parti](THIRD_PARTY_NOTICES.md).
