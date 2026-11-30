@@ -32,7 +32,6 @@ jobs:
     outputs:
       version: ${{ steps.meta.outputs.version }}
       tag: ${{ steps.meta.outputs.tag }}
-      apk: ${{ steps.meta.outputs.apk }}
 
     steps:
       - name: Checkout
@@ -170,11 +169,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.build-android.outputs.tag }}
-          APK: ${{ needs.build-android.outputs.apk }}
           VERSION: ${{ needs.build-android.outputs.version }}
           GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
+          APK="diaspro-markdown-mobile-$VERSION.apk"
           sha256sum -c "$APK.sha256"
           gh release create "$TAG" \
             "$APK" \
